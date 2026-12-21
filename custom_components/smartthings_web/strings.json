@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SmartThings Web",
+        "description": "Sign in at {url} and enable Keep me signed in. Export the cookies as JSON, for example with the Cookie-Editor extension, and paste them here. They give access to your SmartThings account, so do not share them.",
+        "data": {
+          "cookies": "Cookies"
+        }
+      },
+      "devices": {
+        "title": "Choose vacuums",
+        "description": "These vacuums were found in your account.",
+        "data": {
+          "devices": "Vacuums"
+        }
+      },
+      "reauth_confirm": {
+        "title": "SmartThings session expired",
+        "description": "The session has ended. Paste fresh cookies to continue.\n\nSign in at {url} and enable Keep me signed in. Export the cookies as JSON, for example with the Cookie-Editor extension, and paste them here. They give access to your SmartThings account, so do not share them.",
+        "data": {
+          "cookies": "Cookies"
+        }
+      }
+    },
+    "error": {
+      "invalid_cookies": "The text has no cake_session cookie. Export the cookies while signed in.",
+      "invalid_auth": "SmartThings refused the session. Sign in again and export new cookies.",
+      "cannot_connect": "Could not connect to SmartThings. Check the log for details.",
+      "no_selection": "Choose at least one vacuum."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "no_vacuums": "No robot vacuums were found in this account.",
+      "wrong_account": "These cookies belong to a different account.",
+      "reauth_successful": "The session was renewed."
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "SmartThings did not run the command: {error}"
+    }
+  }
+}

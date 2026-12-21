@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SmartThings Web",
+        "description": "Conectează-te pe {url} și activează Keep me signed in. Exportă cookie-urile ca JSON, de exemplu cu extensia Cookie-Editor, și lipește-le aici. Ele dau acces la contul tău SmartThings, deci nu le distribui.",
+        "data": {
+          "cookies": "Cookie-uri"
+        }
+      },
+      "devices": {
+        "title": "Alege aspiratoarele",
+        "description": "Aceste aspiratoare au fost găsite în contul tău.",
+        "data": {
+          "devices": "Aspiratoare"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sesiunea SmartThings a expirat",
+        "description": "Sesiunea s-a încheiat. Lipește cookie-uri noi pentru a continua.\n\nConectează-te pe {url} și activează Keep me signed in. Exportă cookie-urile ca JSON, de exemplu cu extensia Cookie-Editor, și lipește-le aici. Ele dau acces la contul tău SmartThings, deci nu le distribui.",
+        "data": {
+          "cookies": "Cookie-uri"
+        }
+      }
+    },
+    "error": {
+      "invalid_cookies": "Textul nu conține cookie-ul cake_session. Exportă cookie-urile cât timp ești conectat.",
+      "invalid_auth": "SmartThings a refuzat sesiunea. Conectează-te din nou și exportă cookie-uri noi.",
+      "cannot_connect": "Nu m-am putut conecta la SmartThings. Detaliile sunt în jurnal.",
+      "no_selection": "Alege cel puțin un aspirator."
+    },
+    "abort": {
+      "already_configured": "Contul este deja configurat.",
+      "no_vacuums": "Nu am găsit niciun aspirator robot în acest cont.",
+      "wrong_account": "Cookie-urile aparțin altui cont.",
+      "reauth_successful": "Sesiunea a fost reînnoită."
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "SmartThings nu a executat comanda: {error}"
+    }
+  }
+}

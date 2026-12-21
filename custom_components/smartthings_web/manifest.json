@@ -1,0 +1,13 @@
+{
+  "domain": "smartthings_web",
+  "name": "SmartThings Web",
+  "codeowners": ["@mihaiLambru"],
+  "config_flow": true,
+  "documentation": "https://github.com/mihaiLambru/ha-smartthings-web",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/mihaiLambru/ha-smartthings-web/issues",
+  "loggers": ["custom_components.smartthings_web"],
+  "requirements": [],
+  "version": "0.1.0"
+}
