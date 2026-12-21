@@ -12,6 +12,13 @@ from custom_components.smartthings_web.const import CONF_COOKIES, CONF_DEVICES, 
 
 STATE = ("samsungce.robotCleanerOperatingState", "operatingState")
 BATTERY = ("battery", "battery")
+TURBO = ("robotCleanerTurboMode", "robotCleanerTurboMode")
+DUST_BAG = ("station/samsungce.robotCleanerDustBag", "status")
+FILTER = ("samsungce.robotCleanerMotorFilter", "motorFilterStatus")
+DO_NOT_DISTURB = ("custom.doNotDisturbMode", "doNotDisturb")
+REPEAT = ("samsungce.robotCleanerCleaningMode", "repeatModeEnabled")
+VOLUME = ("audioVolume", "volume")
+MAPS = ("samsungce.robotCleanerMapList", "maps")
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +40,28 @@ def client() -> Generator[MagicMock]:
     mock.connect = AsyncMock(side_effect=connect)
     mock.get_devices = AsyncMock(
         return_value={
-            "vac": Device("vac", "Robot", True, {STATE: "charged", BATTERY: 99}),
+            "vac": Device(
+                "vac",
+                "Robot",
+                True,
+                {
+                    STATE: "charged",
+                    BATTERY: 99,
+                    TURBO: "off",
+                    DUST_BAG: "normal",
+                    FILTER: "normal",
+                    DO_NOT_DISTURB: "off",
+                    REPEAT: False,
+                    VOLUME: 60,
+                    MAPS: [
+                        {
+                            "id": "1",
+                            "name": "Map1",
+                            "areaInfo": [{"id": "1", "name": "Hall"}, {"id": "2", "name": "Bath"}],
+                        }
+                    ],
+                },
+            ),
             "old": Device("old", "Old robot", False, {STATE: "powerSaving", BATTERY: 100}),
             "tag": Device("tag", "Bike"),
         }

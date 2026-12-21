@@ -36,9 +36,41 @@
       "reauth_successful": "The session was renewed."
     }
   },
+  "entity": {
+    "binary_sensor": {
+      "dust_bag": {
+        "name": "Dust bag"
+      },
+      "motor_filter": {
+        "name": "Motor filter"
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volume"
+      }
+    },
+    "switch": {
+      "do_not_disturb": {
+        "name": "Do not disturb"
+      },
+      "repeat": {
+        "name": "Double pass"
+      }
+    }
+  },
   "exceptions": {
     "command_failed": {
       "message": "SmartThings did not run the command: {error}"
+    },
+    "invalid_fan_speed": {
+      "message": "Choose one of these fan speeds: {speeds}"
+    },
+    "unknown_rooms": {
+      "message": "These rooms are no longer on the vacuum's map: {rooms}"
+    },
+    "different_maps": {
+      "message": "Rooms from different maps cannot be cleaned together."
     }
   }
 }

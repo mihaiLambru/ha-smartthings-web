@@ -35,6 +35,8 @@ USER_AGENT = (
 )
 _CSRF_RE = re.compile(r"csrfToken:\s*[\"']([^\"']+)[\"']")
 
+# (capability, attribute). The capability of a component other than main is prefixed
+# with the component name, as in "station/samsungce.robotCleanerDustBag".
 type AttributeKey = tuple[str, str]
 type EventCallback = Callable[[str, AttributeKey, Any], None]
 
@@ -61,12 +63,19 @@ class CommandError(SmartThingsWebError):
 
 @dataclass
 class Device:
-    """A SmartThings device and the state of its main component."""
+    """A SmartThings device and its state."""
 
     id: str
     name: str
     online: bool = True
     attributes: dict[AttributeKey, Any] = field(default_factory=dict)
+
+
+def _attribute_key(component: str | None, capability: str, attribute: str) -> AttributeKey:
+    """Return the key for an attribute of a component."""
+    if component in (None, "", "main"):
+        return capability, attribute
+    return f"{component}/{capability}", attribute
 
 
 def _is_dashboard_cookie(cookie: dict[str, Any]) -> bool:
@@ -334,15 +343,9 @@ class SmartThingsWebClient:
             device_id = change.get("deviceId")
             capability = change.get("capability")
             attribute = change.get("attribute") or change.get("attributeName")
-            if (
-                device_id
-                and capability
-                and attribute
-                and "value" in change
-                and change.get("componentId") in (None, "", "main")
-                and self._on_event
-            ):
-                self._on_event(device_id, (capability, attribute), change["value"])
+            if device_id and capability and attribute and "value" in change and self._on_event:
+                key = _attribute_key(change.get("componentId"), capability, attribute)
+                self._on_event(device_id, key, change["value"])
 
     async def get_devices(self) -> dict[str, Device]:
         """Return all devices in all locations, with their current state."""
@@ -365,8 +368,11 @@ class SmartThingsWebClient:
         statuses = await self._call("find", "api/device/status", {**query, "deviceIds": None})
         for item in statuses or []:
             device = devices.get(item.get("deviceId"))
-            if device and item.get("componentId") in (None, "", "main"):
-                device.attributes[item["capabilityId"], item["attributeName"]] = item.get("value")
+            if device:
+                key = _attribute_key(
+                    item.get("componentId"), item["capabilityId"], item["attributeName"]
+                )
+                device.attributes[key] = item.get("value")
         for item in await self._call("find", "api/device/health", query) or []:
             if device := devices.get(item.get("deviceId")):
                 device.online = item.get("state", "ONLINE") == "ONLINE"
@@ -391,8 +397,10 @@ class SmartThingsWebClient:
         )
         await self._load_dashboard()
 
-    async def send_command(self, device_id: str, capability: str, command: str) -> None:
-        """Run a command, raising CommandError if SmartThings refuses it."""
+    async def send_command(
+        self, device_id: str, capability: str, command: str, *arguments: Any
+    ) -> None:
+        """Run a command on the main component, raising CommandError if SmartThings refuses it."""
         result = await self._call(
             "patch",
             "api/device",
@@ -405,7 +413,7 @@ class SmartThingsWebClient:
                             "componentId": "main",
                             "capability": capability,
                             "command": command,
-                            "arguments": [],
+                            "arguments": list(arguments),
                         }
                     ],
                 }

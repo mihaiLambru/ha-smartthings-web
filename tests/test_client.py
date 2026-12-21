@@ -52,9 +52,9 @@ class FakeDashboard:
                     {
                         "deviceId": "vac",
                         "componentId": "station",
-                        "capabilityId": OPERATING_STATE[0],
-                        "attributeName": OPERATING_STATE[1],
-                        "value": "ignored",
+                        "capabilityId": "samsungce.robotCleanerDustBag",
+                        "attributeName": "status",
+                        "value": "full",
                     },
                 ],
             ],
@@ -169,7 +169,10 @@ async def test_connect_and_read(dashboard, session) -> None:
     devices = await client.get_devices()
     assert devices["vac"].name == "Robot"
     assert devices["vac"].online
-    assert devices["vac"].attributes == {OPERATING_STATE: "charged"}
+    assert devices["vac"].attributes == {
+        OPERATING_STATE: "charged",
+        ("station/samsungce.robotCleanerDustBag", "status"): "full",
+    }
     assert not devices["tag"].online
     await client.close()
     assert not client.connected
@@ -225,6 +228,8 @@ async def test_send_command(dashboard, session) -> None:
         },
         {},
     ]
+    await client.send_command("vac", "audioVolume", "setVolume", 40)
+    assert fake.calls[-1][3]["query"]["commands"][0]["arguments"] == [40]
     fake.answers["patch", "api/device"] = [
         None,
         {"status": 200, "data": {"results": [{"status": "FAILED"}]}},

@@ -13,9 +13,9 @@ from homeassistant.const import PERCENTAGE, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import ATTR_BATTERY, CAP_BATTERY, CONF_DEVICES
+from .const import ATTR_BATTERY, CAP_BATTERY
 from .coordinator import SmartThingsWebConfigEntry, SmartThingsWebCoordinator
-from .entity import SmartThingsWebEntity
+from .entity import SmartThingsWebEntity, devices_with
 
 PARALLEL_UPDATES = 0
 
@@ -26,11 +26,9 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up a battery sensor for each chosen vacuum."""
-    devices = entry.runtime_data.data
     async_add_entities(
         BatterySensor(entry.runtime_data, device_id)
-        for device_id in entry.data[CONF_DEVICES]
-        if device_id in devices and (CAP_BATTERY, ATTR_BATTERY) in devices[device_id].attributes
+        for device_id in devices_with(entry, (CAP_BATTERY, ATTR_BATTERY))
     )
 
 

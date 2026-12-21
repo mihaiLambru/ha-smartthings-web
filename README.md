@@ -11,8 +11,12 @@ no extra container and no SmartThings API plan.
 
 For each vacuum you choose:
 
-- a vacuum entity with start, pause and return to base
-- a battery sensor
+- a vacuum entity with start, pause, return to base and suction power
+- cleaning by room, through Home Assistant's own areas
+- sensors for the battery, a full dust bag and a filter that needs washing
+- switches for do not disturb and cleaning everything twice, and the sound volume
+
+Only what the vacuum supports is added.
 
 State changes arrive live, with a full refresh every 60 seconds.
 
@@ -44,6 +48,12 @@ Home Assistant configuration, then restart Home Assistant.
 
 The integration asks SmartThings to extend the session every 30 minutes. If the session
 still ends, Home Assistant asks for new cookies.
+
+## Clean by room
+
+Give the rooms useful names in the SmartThings app first. Then open the vacuum in Home
+Assistant, go to its settings, and match its rooms to your areas. After that, the
+`vacuum.clean_area` action can clean chosen areas, also in automations.
 
 ## Your cookies
 

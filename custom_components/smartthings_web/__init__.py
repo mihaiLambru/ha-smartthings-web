@@ -7,7 +7,13 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import SmartThingsWebConfigEntry, SmartThingsWebCoordinator
 
-PLATFORMS = [Platform.SENSOR, Platform.VACUUM]
+PLATFORMS = [
+    Platform.BINARY_SENSOR,
+    Platform.NUMBER,
+    Platform.SENSOR,
+    Platform.SWITCH,
+    Platform.VACUUM,
+]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: SmartThingsWebConfigEntry) -> bool:

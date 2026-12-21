@@ -36,9 +36,41 @@
       "reauth_successful": "Sesiunea a fost reînnoită."
     }
   },
+  "entity": {
+    "binary_sensor": {
+      "dust_bag": {
+        "name": "Sac de praf"
+      },
+      "motor_filter": {
+        "name": "Filtru motor"
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volum"
+      }
+    },
+    "switch": {
+      "do_not_disturb": {
+        "name": "Nu deranja"
+      },
+      "repeat": {
+        "name": "Trecere dublă"
+      }
+    }
+  },
   "exceptions": {
     "command_failed": {
       "message": "SmartThings nu a executat comanda: {error}"
+    },
+    "invalid_fan_speed": {
+      "message": "Alege una dintre aceste puteri: {speeds}"
+    },
+    "unknown_rooms": {
+      "message": "Aceste camere nu mai există pe harta aspiratorului: {rooms}"
+    },
+    "different_maps": {
+      "message": "Camerele de pe hărți diferite nu pot fi curățate împreună."
     }
   }
 }

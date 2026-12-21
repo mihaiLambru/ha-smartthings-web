@@ -11,8 +11,14 @@ web session, with no separate container and no MQTT.
 - Extend the web session automatically; ask for new cookies (reauth) when it ends.
 - Rejected commands surface as errors.
 
+## Added in v0.2
+- Suction power, cleaning by room, dust bag and motor filter status, do not disturb,
+  double pass and volume.
+
 ## Non-goals
-Rooms, map, suction power, schedules, other device types.
+- The map image: the dashboard only reports room names, not the drawing.
+- Spot cleaning: the command needs map coordinates, so it is not useful without the map.
+- Schedules and other device types.
 
 ## Approaches considered
 - **Direct connection (chosen):** the integration holds the Socket.IO session itself.
