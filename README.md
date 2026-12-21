@@ -23,7 +23,11 @@ Developed with a Samsung POWERbot (`POWERBOT_9500_19P`). Other models that repor
 
 Requires Home Assistant 2026.10 or newer.
 
-Copy `custom_components/smartthings_web` into the `custom_components` folder of your
+With HACS: open **HACS > three-dot menu > Custom repositories**, add
+`https://github.com/mihaiLambru/ha-smartthings-web` with the type **Integration**,
+download **SmartThings Web**, then restart Home Assistant.
+
+Manually: copy `custom_components/smartthings_web` into the `custom_components` folder of your
 Home Assistant configuration, then restart Home Assistant.
 
 ## Set up
